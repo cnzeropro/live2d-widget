@@ -312,7 +312,7 @@
   /** 规范化部分配置项（主页地址、file: 协议下的 API 地址） */
   function normalizeSettings() {
     waifuSettings.homePageUrl = waifuSettings.homePageUrl === "auto"
-      ? `${location.protocol}//${location.hostname}/`
+      ? `${location.protocol}//${location.host}/`
       : waifuSettings.homePageUrl;
     if (location.protocol === "file:" && waifuSettings.waifuApi.startsWith("//")) {
       waifuSettings.waifuApi = `http:${waifuSettings.waifuApi}`;
